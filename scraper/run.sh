@@ -23,6 +23,11 @@ if [[ -f "${OPTIONS_FILE}" ]]; then
     done
   fi
 
+  HA_URL_OPT=$(jq -er '.ha_url // empty' "${OPTIONS_FILE}" 2>/dev/null || true)
+  HA_TOKEN_OPT=$(jq -er '.ha_token // empty' "${OPTIONS_FILE}" 2>/dev/null || true)
+  [[ -n "${HA_URL_OPT}" ]] && export HA_URL="${HA_URL_OPT}"
+  [[ -n "${HA_TOKEN_OPT}" ]] && export HA_TOKEN="${HA_TOKEN_OPT}"
+
   mapfile -t NPM_MODULES < <(jq -r '.npm_modules // [] | .[]' "${OPTIONS_FILE}" 2>/dev/null || true)
   if [[ ${#NPM_MODULES[@]} -gt 0 ]]; then
     echo "Installing user npm modules: ${NPM_MODULES[*]}"
