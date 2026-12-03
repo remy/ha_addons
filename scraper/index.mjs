@@ -724,10 +724,9 @@ async function executeScheduledScript(scriptPath, scriptName) {
   return queueScriptExecution(async () => {
     const context = { browser, cheerio, isScheduled: true };
 
-    // Add Home Assistant API client to context if token is available
-    if (process.env.SUPERVISOR_TOKEN) {
-      context.hass = createHomeAssistantAPI(process.env.SUPERVISOR_TOKEN);
-    }
+    // Add Home Assistant API client to context if token is configured
+    const hass = createHomeAssistantAPI();
+    if (hass) context.hass = hass;
 
     return await executeScriptCore(scriptPath, scriptName, context, true);
   }, scriptName);
@@ -1216,10 +1215,9 @@ app.use('/api/:scriptName', async (req, res) => {
         isScheduled: false,
       };
 
-      // Add Home Assistant API client to context if token is available
-      if (process.env.SUPERVISOR_TOKEN) {
-        context.hass = createHomeAssistantAPI(process.env.SUPERVISOR_TOKEN);
-      }
+      // Add Home Assistant API client to context if token is configured
+      const hass = createHomeAssistantAPI();
+      if (hass) context.hass = hass;
 
       return await executeScriptCore(
         scriptPath,

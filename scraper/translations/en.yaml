@@ -8,6 +8,12 @@ configuration:
   npm_modules:
     name: Extra npm modules
     description: Module names installed via npm install --no-save on startup (e.g. puppeteer-extra, cheerio).
+  ha_url:
+    name: Home Assistant URL
+    description: Base URL of Home Assistant used by `context.hass` (default http://homeassistant:8123).
+  ha_token:
+    name: Home Assistant token
+    description: Long-lived access token (Profile → Security) used by `context.hass`. Leave empty to disable.
 
 network:
   3000/tcp: Optional direct access to the Express UI without ingress.

@@ -1,3 +1,7 @@
+## 2.3.0
+
+- **Breaking**: `context.hass` no longer uses `SUPERVISOR_TOKEN` ([deprecated](https://www.home-assistant.io/more-info/supervisor-token)). Set `ha_token` (long-lived access token) to enable it; `ha_url` defaults to `http://homeassistant:8123`.
+
 ## 2.2.2
 
 - Small improvement, show if a script is scheduled and when it's due

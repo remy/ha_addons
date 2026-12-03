@@ -45,7 +45,7 @@ There's an "Insert Template" feature. Each `.mjs` file should `export default as
 - `response` - an Express based response API
 - `browser` - an instance of Chrome, which you can call `await browser.newPage()`
 - `cheerio` - HTML parsing library for parsing and traversing DOM
-- `hass` (optional) - Home Assistant API client for state management and service calls (only available when running in Home Assistant with `SUPERVISOR_TOKEN`)
+- `hass` (optional) - Home Assistant API client for state management and service calls (only available when the `ha_token` option is set to a long-lived access token)
 - `isScheduled` - boolean flag indicating if the script is running on a schedule (true) or manually via API (false)
 
 ### Automatic Scheduling with Cron

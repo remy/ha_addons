@@ -2,10 +2,12 @@
  * Home Assistant API client
  * Provides methods to interact with Home Assistant state and service APIs
  */
+const DEFAULT_URL = 'http://homeassistant:8123';
+
 export class HomeAssistantAPI {
-  constructor(token) {
+  constructor(token, url = DEFAULT_URL) {
     this.token = token;
-    this.baseUrl = 'http://supervisor/core/api';
+    this.baseUrl = `${url.replace(/\/+$/, '')}/api`;
   }
 
   /**
@@ -96,12 +98,10 @@ export class HomeAssistantAPI {
 /**
  * Create and return a Home Assistant API client instance
  */
-export default function createHomeAssistantAPI(token) {
-  if (!token) {
-    console.warn(
-      'Home Assistant token not provided (SUPERVISOR_TOKEN not set)'
-    );
-    return null;
-  }
-  return new HomeAssistantAPI(token);
+export default function createHomeAssistantAPI(
+  token = process.env.HA_TOKEN,
+  url = process.env.HA_URL || DEFAULT_URL
+) {
+  if (!token) return null;
+  return new HomeAssistantAPI(token, url);
 }
